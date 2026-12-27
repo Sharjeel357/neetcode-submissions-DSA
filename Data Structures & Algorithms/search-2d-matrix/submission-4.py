@@ -1,20 +1,23 @@
 class Solution:
-    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
-        
-        for row in matrix:
-            left = 0
-            right = len(row) - 1
+    def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:
+        if not matrix or not matrix[0]:
+            return False
 
-            while left <= right:
-                mid = (left + right) // 2
+        rows = len(matrix)
+        cols = len(matrix[0])
+        left = 0
+        right = rows * cols - 1
 
-                if row[mid] == target:
-                    return True
+        # Treat the sorted matrix as one flattened sorted array.
+        while left <= right:
+            mid = left + (right - left) // 2
+            value = matrix[mid // cols][mid % cols]
 
-                elif row[mid] < target:
-                    left = mid + 1
-
-                else:
-                    right = mid - 1
+            if value == target:
+                return True
+            if value < target:
+                left = mid + 1
+            else:
+                right = mid - 1
 
         return False
