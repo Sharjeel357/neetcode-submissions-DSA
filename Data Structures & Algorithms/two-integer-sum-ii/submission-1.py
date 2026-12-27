@@ -1,14 +1,17 @@
 class Solution:
-    def twoSum(self, numbers: List[int], target: int) -> List[int]:
-        l = 0
-        r = len(numbers) - 1
-        result = []
-        while l < r:
-            if numbers[l] + numbers[r] == target:
-                result.append(l+1)
-                result.append(r+1)
-                return result
-            elif numbers[l] + numbers[r] < target:
-                l +=1
-            elif numbers[l] + numbers[r] > target:
-                r -=1
+    def twoSum(self, numbers: list[int], target: int) -> list[int]:
+        left = 0
+        right = len(numbers) - 1
+
+        while left < right:
+            total = numbers[left] + numbers[right]
+
+            if total == target:
+                # The problem expects 1-based indices.
+                return [left + 1, right + 1]
+            if total < target:
+                left += 1
+            else:
+                right -= 1
+
+        return []
