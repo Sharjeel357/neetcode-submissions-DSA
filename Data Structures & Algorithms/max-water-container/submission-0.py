@@ -1,14 +1,13 @@
 class Solution:
-    def maxArea(self, heights: List[int]) -> int:
+    def maxArea(self, heights: list[int]) -> int:
         left = 0
         right = len(heights) - 1
         max_area = 0
 
         while left < right:
-
-            area = min(heights[left], heights[right]) * (right - left)
-
-            max_area = max(max_area, area)
+            width = right - left
+            height = min(heights[left], heights[right])
+            max_area = max(max_area, width * height)
 
             if heights[left] < heights[right]:
                 left += 1
