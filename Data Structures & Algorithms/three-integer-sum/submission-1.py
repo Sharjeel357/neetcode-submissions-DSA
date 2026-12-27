@@ -1,45 +1,32 @@
-
-
 class Solution:
-    def threeSum(self, nums: List[int]) -> List[List[int]]:
+    def threeSum(self, nums: list[int]) -> list[list[int]]:
         nums.sort()
         result = []
 
-        for s in range(len(nums) - 2):
-
-            # Optimization: once nums[s] is positive, sum can't be 0
-            if nums[s] > 0:
+        for index in range(len(nums) - 2):
+            if nums[index] > 0:
                 break
-
-            # Skip duplicate first elements
-            if s > 0 and nums[s] == nums[s - 1]:
+            if index > 0 and nums[index] == nums[index - 1]:
                 continue
 
-            l = s + 1
-            r = len(nums) - 1
+            left = index + 1
+            right = len(nums) - 1
 
-            while l < r:
-
-                total = nums[s] + nums[l] + nums[r]
+            while left < right:
+                total = nums[index] + nums[left] + nums[right]
 
                 if total < 0:
-                    l += 1
-
+                    left += 1
                 elif total > 0:
-                    r -= 1
-
+                    right -= 1
                 else:
-                    result.append([nums[s], nums[l], nums[r]])
+                    result.append([nums[index], nums[left], nums[right]])
+                    left += 1
+                    right -= 1
 
-                    l += 1
-                    r -= 1
-
-                    # Skip duplicate left values
-                    while l < r and nums[l] == nums[l - 1]:
-                        l += 1
-
-                    # Skip duplicate right values
-                    while l < r and nums[r] == nums[r + 1]:
-                        r -= 1
+                    while left < right and nums[left] == nums[left - 1]:
+                        left += 1
+                    while left < right and nums[right] == nums[right + 1]:
+                        right -= 1
 
         return result
