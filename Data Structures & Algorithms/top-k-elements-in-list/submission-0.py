@@ -1,10 +1,7 @@
 from collections import Counter
 
-class Solution:
-    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        
-        # Count frequencies
-        freq = Counter(nums)
 
-        # Get top k frequent elements
-        return [num for num, count in freq.most_common(k)]
+class Solution:
+    def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+        frequencies = Counter(nums)
+        return [number for number, _ in frequencies.most_common(k)]
